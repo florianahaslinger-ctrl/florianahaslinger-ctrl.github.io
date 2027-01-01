@@ -92,11 +92,3 @@ iframe { display: block; width: 100%; height: 100%; border: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, ::after { transition: none !important; animation: none !important; }
 }
-/* Studio-Intro: füllt den Bildschirm, schneidet das Logo aber nie an (es nimmt 60 % der Breite und reicht bis 85 % der Höhe). */
-.intro-film { position: fixed; inset: 0; z-index: 10; display: grid; place-content: center; overflow: hidden; background: #050a09; transition: opacity 0.3s; }
-.intro-film[hidden] { display: none; }
-.intro-film.done { opacity: 0; pointer-events: none; }
-.intro-film video { display: block; width: min(max(100vw, 177.8dvh), 150vw, 236dvh); max-width: none; aspect-ratio: 16 / 9; }
-@media (max-aspect-ratio: 6 / 5) {
-  .intro-film video { -webkit-mask-image: linear-gradient(transparent, #000 13%, #000 87%, transparent); mask-image: linear-gradient(transparent, #000 13%, #000 87%, transparent); }
-}
