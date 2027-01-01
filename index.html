@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Testspiele</title>
-<meta name="claude:search" content="Spieleseite mit acht Browserspielen zum Ausprobieren. Man klickt auf ein Titelbild und das Spiel startet direkt auf der Seite, oben führt ein Knopf zurück zur Auswahl. Gelber Hintergrund mit großen Bildkacheln. Alle Spiele nutzen erfundene Credits ohne Geldwert. Auch: Spielesammlung, Spielhalle, Arcade.">
+<meta name="claude:search" content="Spieleseite mit Browserspielen zum Ausprobieren. Man klickt auf ein Titelbild und das Spiel startet nach einem kurzen Intro direkt auf der Seite, oben führt ein Knopf zurück zur Auswahl. Gelber Hintergrund mit großen Bildkacheln. Alle Spiele nutzen erfundene Credits ohne Geldwert. Auch: Spielesammlung, Spielhalle, Arcade.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <link rel="icon" href="icon.svg">
@@ -78,13 +78,14 @@ body { color-scheme: light; }
 <nav><a href="#" id="back" aria-label="Alle Spiele"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Alle Spiele</span></a><strong id="name"></strong></nav>
 <div class="screen" id="screen"></div>
 </div>
+<script src="intro.js"></script>
 <script>
 {
   const games = [{"slug":"submarine-rush","title":"Submarine Rush","color":"#1b5f95","cover":"titelbilder/submarine-rush.webp"},{"slug":"indian-magic-bazaar","title":"Indian Magic Bazaar","color":"#8a3b1f","cover":"titelbilder/indian-magic-bazaar.webp"},{"slug":"lady-mitternacht","title":"Lady Mitternacht","color":"#0f4a3c","cover":"titelbilder/lady-mitternacht.webp"},{"slug":"kosmiau","title":"Kosmiau","color":"#35105c","cover":"titelbilder/kosmiau.webp"},{"slug":"capy-cross","title":"Capy Cross","color":"#17715f","cover":"titelbilder/capy-cross.webp"},{"slug":"checkmate","title":"Checkmate – War of Kings","color":"#0a080d","cover":"titelbilder/checkmate.webp"},{"slug":"krakenlicht","title":"Krakenlicht","color":"#04141f","cover":"titelbilder/krakenlicht.webp"},{"slug":"the-hangman","title":"The Hangman","color":"#101927","cover":"titelbilder/the-hangman.webp"},{"slug":"tiefenrausch","title":"Tiefenrausch","color":"#0b4a58","cover":"titelbilder/tiefenrausch.webp"},{"slug":"walking-wild","title":"Walking Wild","color":"#2b3440","cover":"titelbilder/walking-wild.webp"}];
   const hub = document.getElementById('hub');
   const player = document.getElementById('player');
   const screen = document.getElementById('screen');
-  const SHOW_COVER_MS = 1200;
+  const SHOW_COVER_MS = 500;
   let current = null;
   let scroll = 0;
 
@@ -95,6 +96,7 @@ body { color-scheme: light; }
     current = game;
     // Entfernt das vorige Spiel vollständig, damit auch sein Ton endet.
     screen.replaceChildren();
+    stopIntro();
     hub.hidden = Boolean(game);
     player.hidden = !game;
     document.title = game ? `${game.title} · Testspiele` : 'Testspiele';
@@ -114,7 +116,7 @@ body { color-scheme: light; }
     const text = document.createElement('p');
     text.textContent = `${game.title} wird geladen`;
     loading.append(cover, text, document.createElement('i'));
-    const started = performance.now();
+    let started = 0;
     frame.addEventListener('load', () => {
       setTimeout(() => {
         loading.classList.add('done');
@@ -122,8 +124,14 @@ body { color-scheme: light; }
         setTimeout(() => loading.remove(), 500);
       }, Math.max(0, SHOW_COVER_MS - (performance.now() - started)));
     });
-    frame.src = `spiele/${game.slug}/index.html`;
-    screen.append(frame, loading);
+    screen.append(loading);
+    // Erst nach dem Intro laden, damit es nicht ruckelt und kein Spiel dazwischentönt.
+    playIntro().then(() => {
+      if (!loading.isConnected) return;
+      started = performance.now();
+      frame.src = `spiele/${game.slug}/index.html`;
+      screen.prepend(frame);
+    });
   };
   // Direkt beim Klick öffnen; der Anker in der Adresse ist nur für Zurück-Taste und Lesezeichen.
   const open = (slug) => {
