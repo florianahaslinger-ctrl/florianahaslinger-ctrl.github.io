@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <title>Walking Wild</title>
+    <meta name="claude:search" content="Spielbarer technischer Slot-Prototyp ohne Echtgeld: 5×3-Feld, 20 Gewinnlinien und Walking Wilds, die pro Spin eine Walze nach links wandern. Mit Freispielen, schlichten Platzhaltersymbolen und einem Entwicklerpanel für Seeds, erzwungene Symbole, Simulationen und exakte RTP-Berechnung." />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script type="module" crossorigin src="./assets/walking-wild-BQAfoPdC.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/walking-wild-BhilENls.css">
+  </head>
+  <body>
+    <main>
+      <header class="top">
+        <h1>Walking Wild <small>Technischer Prototyp, Demo ohne Echtgeld</small></h1>
+        <label class="switch"><input id="dev-mode" type="checkbox" /> Entwicklermodus</label>
+      </header>
+
+      <section id="game" class="game" aria-label="Spiel">
+        <div class="status">
+          <span id="mode"></span>
+          <span id="free-spins" hidden></span>
+        </div>
+        <div id="board" class="board" role="img" aria-label="Spielfeld"></div>
+        <p id="message" class="message" role="status"></p>
+
+        <form id="controls" class="controls">
+          <div class="field"><span>Guthaben</span><output id="balance"></output></div>
+          <div class="field">
+            <span id="bet-label">Gesamteinsatz</span>
+            <div class="stepper" role="group" aria-labelledby="bet-label">
+              <button id="bet-down" type="button" aria-label="Einsatz senken">−</button>
+              <output id="bet"></output>
+              <button id="bet-up" type="button" aria-label="Einsatz erhöhen">+</button>
+            </div>
+            <small id="line-bet"></small>
+          </div>
+          <div class="field"><span>Gewinn</span><output id="win"></output></div>
+          <button id="spin" type="submit"></button>
+        </form>
+        <button id="refill" type="button" hidden>Neue Demo-Sitzung starten</button>
+      </section>
+
+      <section class="lists">
+        <div><h2>Aktive Walking Wilds</h2><div id="wilds"></div></div>
+        <div><h2>Gewinnlinien</h2><div id="wins"></div></div>
+      </section>
+
+      <section id="dev-panel" class="dev" aria-label="Entwicklerpanel" hidden></section>
+    </main>
+  </body>
+</html>

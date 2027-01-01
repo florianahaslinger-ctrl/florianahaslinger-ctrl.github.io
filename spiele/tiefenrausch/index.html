@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <title>Tiefenrausch</title>
+    <meta name="claude:search" content="Tiefenrausch ist ein verrücktes Casino-Tauchspiel mit Spielgeld im Browser. Man öffnet auf zwölf Etagen je eines von fünf Bullaugen, steigert den Multiplikator und taucht rechtzeitig auf, bevor eine Mine oder Klaus der Krake zuschlägt. Push-your-luck wie Crash oder Mines, bunte Unterwasserwelt, Strudel-Glücksrad, Logbuch mit Erfolgen, ohne Echtgeld." />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script type="module" crossorigin src="./assets/tiefenrausch-C-kAPTBn.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/tiefenrausch-BOgoPAjp.css">
+  </head>
+  <body>
+    <div id="sea" aria-hidden="true"><div id="water"></div><img id="lurker" alt="" /></div>
+    <canvas id="fx" aria-hidden="true"></canvas>
+
+    <div id="game">
+      <header>
+        <h1>Tiefenrausch</h1>
+        <p id="purse"><span>Spielmünzen</span> <b id="balance"></b></p>
+        <nav>
+          <button id="sound" type="button" aria-pressed="true">Ton an</button>
+          <button id="open-log" type="button">Logbuch</button>
+        </nav>
+      </header>
+
+      <main>
+        <ol id="gauge" aria-hidden="true"></ol>
+        <div id="talk"><img id="klaus" alt="Klaus der Krake" /><p id="line" role="status"></p></div>
+        <section id="score" aria-label="Multiplikator">
+          <strong id="multi"></strong>
+          <span id="place"></span>
+        </section>
+        <section id="row" aria-label="Bullaugen"></section>
+        <ul id="odds" aria-label="Das steckt auf dieser Etage"></ul>
+      </main>
+
+      <footer>
+        <fieldset id="bets"><legend>Einsatz pro Tauchgang</legend></fieldset>
+        <button id="act" type="button"></button>
+        <p id="fine">Spielgeld ohne Gegenwert. Tasten: 1 bis 5 öffnen, Leertaste taucht ab und auf.</p>
+      </footer>
+    </div>
+
+    <div id="wheel" hidden><div id="pointer"></div><div id="disc"></div><p>Strudel!</p></div>
+    <img id="chomp" alt="" hidden />
+
+    <dialog id="log" aria-labelledby="log-title">
+      <h2 id="log-title" tabindex="-1" autofocus>Logbuch</h2>
+      <dl id="stats"></dl>
+      <h3>Entdeckungen</h3>
+      <ul id="finds"></ul>
+      <h3>So läuft ein Tauchgang</h3>
+      <p>Öffne pro Etage eines von fünf Bullaugen. Funde multiplizieren deinen Einsatz, Gefahren beenden den Tauchgang ohne Auszahlung. Ab der ersten Etage kannst du jederzeit auftauchen, am Grund in Etage 12 tauchst du automatisch auf.</p>
+      <div id="zones"></div>
+      <p id="fair"></p>
+      <div class="ends">
+        <button id="wipe" type="button">Alles zurücksetzen</button>
+        <button id="close-log" type="button">Schließen</button>
+      </div>
+    </dialog>
+  </body>
+</html>

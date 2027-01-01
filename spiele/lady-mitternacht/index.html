@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <title>Lady Mitternacht</title>
+    <meta name="claude:search" content="Spielbarer Walzenslot ohne Echtgeld im Stil der Wiener Secession: 5 Walzen, 10 Gewinnlinien, eine maskierte Lady als Wild mit doppeltem Gewinn, 15 Freispiele mit dreifachem Gewinn und ein Risikospiel mit Karten. Goldmosaik, Ballsaal bei Nacht, eigene Walzermusik und große Gewinnanimationen. Klassischer Slot in der Art von Glücksdamen-Automaten." />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script type="module" crossorigin src="./assets/lady-Cvuho-As.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/lady-zNAvf3Bv.css">
+  </head>
+  <body>
+    <main id="stage" class="stage">
+      <div id="scene" class="scene" aria-hidden="true"></div>
+      <div id="figure" class="figure"></div>
+
+      <header>
+        <h1>Lady Mitternacht</h1>
+        <nav aria-label="Einstellungen">
+          <button id="open-info" type="button">Gewinne &amp; Regeln</button>
+          <button id="toggle-music" type="button" aria-pressed="true">Musik</button>
+          <button id="toggle-effects" type="button" aria-pressed="true">Effekte</button>
+        </nav>
+      </header>
+
+      <section class="cabinet" aria-label="Spiel">
+        <div class="feature" id="feature" aria-live="off">
+          <span>Freispiel <b id="feature-count"></b></span><span class="times">Alle Gewinne ×3</span><span>Summe <b id="feature-win"></b></span>
+        </div>
+        <div class="frame"><canvas id="reels" role="img" aria-label="Walzen"></canvas></div>
+        <p id="message" class="message" role="status"></p>
+      </section>
+
+      <form id="controls" class="controls" aria-label="Steuerung">
+        <dl class="balance"><dt>Demo-Guthaben</dt><dd id="balance"></dd></dl>
+        <div class="bet">
+          <span id="bet-label">Einsatz</span>
+          <div role="group" aria-labelledby="bet-label">
+            <button id="bet-down" type="button" aria-label="Einsatz senken">−</button>
+            <output id="bet"></output>
+            <button id="bet-up" type="button" aria-label="Einsatz erhöhen">+</button>
+          </div>
+        </div>
+        <dl class="win"><dt>Gewinn</dt><dd id="win"></dd></dl>
+        <button id="gamble" class="gamble" type="button" disabled>Risiko</button>
+        <button id="spin" class="spin" type="submit"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M39 20A16 16 0 1 0 40 27M40 9V21H28" /></svg><span id="spin-label">Drehen</span></button>
+        <label class="auto">Automatik
+          <select id="auto"><option value="0">Aus</option><option>10</option><option>25</option><option>50</option><option>100</option></select>
+        </label>
+        <button id="turbo" class="turbo" type="button" aria-pressed="false">Turbo</button>
+      </form>
+      <p class="notice">Demo ohne Echtgeld. Guthaben hat keinen Wert.</p>
+    </main>
+
+    <div id="celebration" class="celebration" hidden>
+      <div class="rays" aria-hidden="true"></div>
+      <div class="plaque"><p id="celebration-title" class="title"></p><p id="celebration-amount" class="amount"></p><p id="celebration-note" class="note"></p></div>
+    </div>
+
+    <div id="midnight" class="midnight" hidden>
+      <div class="dial" aria-hidden="true"><svg id="dial" viewBox="0 0 400 400"></svg></div>
+      <p class="title">Mitternachtswalzer</p>
+      <p class="note">15 Freispiele, alle Gewinne dreifach</p>
+      <button id="midnight-start" type="button">Zum Tanz</button>
+    </div>
+
+    <dialog id="gamble-dialog" class="gamble-dialog" aria-labelledby="gamble-title">
+      <h2 id="gamble-title">Rot oder Schwarz?</h2>
+      <div id="gamble-history" class="history" aria-label="Letzte Karten"></div>
+      <div class="table">
+        <button id="guess-red" class="guess red" type="button">Rot</button>
+        <div id="card" class="card"><div class="back"></div><div class="front" id="card-front"></div></div>
+        <button id="guess-black" class="guess black" type="button">Schwarz</button>
+      </div>
+      <p id="gamble-status" role="status"></p>
+      <button id="gamble-collect" class="primary" type="button"></button>
+    </dialog>
+
+    <dialog id="info" class="info" aria-labelledby="info-title">
+      <div class="info-head"><h2 id="info-title">Gewinne und Regeln</h2><button id="close-info" type="button">Schließen</button></div>
+      <div id="info-body"></div>
+    </dialog>
+
+    <canvas id="particles" class="particles" aria-hidden="true"></canvas>
+  </body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <title>Indian Magic Bazaar</title>
+    <meta name="claude:search" content="Spielbare Slot-Demo ohne Echtgeld: ein bunter Fantasy-Basar mit 5×4-Spielfeld, Cluster Pays und Cascades. Ein Elefant auf fliegendem Teppich führt durch Elephant Magic und zum Wheel of Maharaja, das du selbst drehst: fünf Bonuswelten mit fliegenden Teppichen, Tiger, Königskobra, Schatzkammer und einem Palast, dessen Kammern du selbst öffnest. Der Bonus lässt sich auch mit Demo-Credits kaufen. Musik, Geräusche, Einsatz und Tempo sind einstellbar, eine Debug-Ansicht zeigt jeden Rechenschritt." />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script type="module" crossorigin src="./assets/index-cDs4POXS.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-ppoVo6oF.css">
+  </head>
+  <body>
+    <main id="stage" class="stage" data-world="base">
+      <div id="scene" class="scene" aria-hidden="true"></div>
+
+      <header class="heading">
+        <h1><img id="title" /></h1>
+      </header>
+
+      <div class="info">
+        <p class="left">
+          <span id="cascade"></span>
+          <span id="remaining" class="feature"></span>
+        </p>
+        <p id="status" role="status"></p>
+        <p class="right">
+          <span class="note">Demo ohne Echtgeld</span>
+          <span class="feature">Bonusgewinn <b id="bonus-win"></b></span>
+        </p>
+      </div>
+
+      <div id="track" class="track" role="group" hidden></div>
+
+      <section id="frame" class="frame" aria-label="Spiel">
+        <i class="corner"></i><i class="corner"></i><i class="corner"></i><i class="corner"></i>
+        <div id="board" role="img" aria-label="Spielfeld"></div>
+      </section>
+
+      <section id="palace" class="palace" aria-label="Kammern des Palasts" hidden></section>
+
+      <div id="wheel" class="wheel-stage" role="group" aria-label="Wheel of Maharaja"></div>
+
+      <div id="panel" class="panel" aria-live="polite"></div>
+      <div id="character" class="character" aria-hidden="true"></div>
+
+      <form id="controls" class="controls" aria-label="Steuerung">
+        <div id="balance-box" class="field balance">
+          <span class="label">Guthaben</span>
+          <output id="balance"></output>
+          <button id="refill" type="button">Auffüllen</button>
+        </div>
+        <div class="field bet">
+          <label class="label" for="bet">Einsatz</label>
+          <div class="stepper">
+            <button id="bet-down" type="button" aria-label="Einsatz senken">−</button>
+            <input id="bet" type="number" inputmode="decimal" required />
+            <button id="bet-up" type="button" aria-label="Einsatz erhöhen">+</button>
+          </div>
+        </div>
+        <div class="field win">
+          <span class="label">Gewinn</span>
+          <output id="total-win"></output>
+        </div>
+        <button id="speed" class="field speed" type="button">
+          <span class="label">Tempo</span>
+          <span id="speed-value"></span>
+        </button>
+        <button id="buy" type="button">
+          <i class="buy-icon"></i>
+          <span>Bonus kaufen</span>
+          <b id="buy-price"></b>
+        </button>
+        <button id="spin" type="submit">Spin</button>
+      </form>
+
+      <div id="veil" class="veil" aria-hidden="true" hidden><i class="door"></i><i class="door"></i><i class="veil-rider"></i><i class="veil-spiral"></i><i class="veil-spiral"></i><i class="curtain"></i><i class="curtain"></i></div>
+      <canvas id="effects" class="effects" aria-hidden="true"></canvas>
+
+      <div id="summary" class="summary" role="status" hidden>
+        <img id="summary-title" />
+        <p>Gesamtgewinn</p>
+        <p id="summary-win" class="summary-win"></p>
+        <p id="summary-detail"></p>
+        <button id="summary-next" type="button">Weiter</button>
+      </div>
+
+      <nav class="tools" aria-label="Einstellungen">
+        <button type="button" popovertarget="game-info">Spielinfo</button>
+        <button type="button" popovertarget="sound">Ton</button>
+        <button type="button" popovertarget="debug">Debug</button>
+      </nav>
+    </main>
+
+    <div id="sound" class="sound" popover aria-label="Toneinstellungen">
+      <label>Musik <input id="music-volume" type="range" min="0" max="1" step="0.05" /></label>
+      <label>Geräusche <input id="effects-volume" type="range" min="0" max="1" step="0.05" /></label>
+    </div>
+
+    <dialog id="buy-dialog" class="sheet" aria-labelledby="buy-title">
+      <form id="buy-form">
+        <h2 id="buy-title">Bonus kaufen</h2>
+        <dl class="buy-facts">
+          <div><dt>Einsatz</dt><dd id="buy-bet"></dd></div>
+          <div><dt>Preis in Demo-Credits</dt><dd id="buy-cost"></dd></div>
+        </dl>
+        <p>Das Wheel of Maharaja bestimmt, welche dieser Welten du spielst:</p>
+        <div id="buy-modes"></div>
+        <p id="buy-balance" class="warning" role="status"></p>
+        <p class="panel-note">Demo ohne Echtgeld. Etwa zwei von drei Käufen zahlen weniger aus, als sie kosten.</p>
+        <div class="actions">
+          <button id="buy-cancel" type="button">Abbrechen</button>
+          <button id="buy-confirm" type="submit">Kaufen</button>
+        </div>
+      </form>
+    </dialog>
+
+    <section id="game-info" class="sheet" popover aria-label="Spielinfo">
+      <h2>Spielinfo</h2>
+      <p id="info-cluster"></p>
+      <h3>Elephant Magic</h3>
+      <p id="info-elephant"></p>
+      <h3>Wheel of Maharaja</h3>
+      <p id="info-wheel"></p>
+      <div id="info-modes"></div>
+      <div id="info-rules"></div>
+      <h3>Auszahlungen</h3>
+      <p>Die Welten mit Cascades haben eigene Auszahlungswerte. Alle Angaben sind Vielfache des Einsatzes.</p>
+      <div class="scroll"><table id="info-pays" class="pays"></table></div>
+      <h3>Bonus kaufen</h3>
+      <p id="info-buy"></p>
+      <button type="button" popovertarget="game-info" popovertargetaction="hide">Schließen</button>
+    </section>
+
+    <aside id="debug" class="debug" popover="manual" aria-label="Debug-Ansicht">
+      <header>
+        <h2>Debug-Ansicht</h2>
+        <button type="button" popovertarget="debug" popovertargetaction="hide">Schließen</button>
+      </header>
+      <button id="reset" type="button">Guthaben zurücksetzen</button>
+      <form id="seed-form">
+        <label for="seed">Seed (leer = Zufall über Web Crypto)</label>
+        <div class="row">
+          <input id="seed" type="text" autocomplete="off" spellcheck="false" />
+          <button type="submit">Seed setzen</button>
+          </div>
+        <label for="find-target">Seed mit Bonus suchen</label>
+        <div class="row">
+          <select id="find-target"></select>
+          <button id="find-bonus" type="button">Suchen</button>
+        </div>
+      </form>
+      <p id="rng-info"></p>
+      <h3>Funktionen testen</h3>
+      <p>Testläufe nutzen dieselbe Engine, aber einen eigenen Zufallsgenerator. Sie kosten nichts und zahlen nichts aus. Mit gesetztem Seed sind sie wiederholbar.</p>
+      <div class="row">
+        <select id="test-mode" aria-label="Bonuswelt"></select>
+        <button id="test-start" type="button">Welt starten</button>
+        <button id="test-wheel" type="button">Nur Rad testen</button>
+      </div>
+      <p>Reguläre Runden mit Demo-Guthaben:</p>
+      <div class="row">
+        <button id="test-scatter" type="button">Spin mit 3 Laternen suchen und spielen</button>
+        <button id="test-buy" type="button">Bonus kaufen</button>
+      </div>
+      <h3>Auszahlung je Funktion</h3>
+      <div class="scroll"><table id="debug-totals"></table></div>
+      <h3>Zustände und Ereignisse der letzten Runde</h3>
+      <div class="scroll log"><table id="debug-events"></table></div>
+      <h3>Sitzung</h3>
+      <button id="export-session" type="button">Sitzung als JSON exportieren</button>
+      <textarea id="session-text" rows="8" readonly aria-label="Sitzung als JSON" hidden></textarea>
+      <h3>Letzte Runde</h3>
+      <div id="debug-round"><p>Noch keine Runde gespielt.</p></div>
+      <h3>Symbole</h3>
+      <div class="scroll"><table id="debug-symbols"></table></div>
+      <h3>Mathematische Konfiguration</h3>
+      <p id="config-check"></p>
+      <details><summary>Vollständige Konfiguration</summary><pre id="debug-config"></pre></details>
+    </aside>
+  </body>
+</html>

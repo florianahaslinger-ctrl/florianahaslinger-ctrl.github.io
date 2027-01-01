@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <title>Kosmiau</title>
+    <meta name="claude:search" content="Spielbarer Weltraum-Slot ohne Echtgeld: 7×7-Feld mit Cluster-Gewinnen und Ketten, eine Astronautenkatze, Meteorschauer, Laserpointer, Supernova und Riesenpfote. In den Freispielen frisst ein Schwarzes Loch in Katzenform Symbole, wächst und endet im Urknall. Lila-pinker Nebel, Synthesizer-Musik." />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1a0830" />
+    <script type="module" crossorigin src="./assets/kosmiau-DQC_O_r5.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/kosmiau-BhmpAO6G.css">
+  </head>
+  <body>
+    <main id="stage" class="stage">
+      <canvas id="space" class="space" aria-hidden="true"></canvas>
+
+      <header class="logo">
+        <h1>KOSMIAU</h1>
+        <p>Demo ohne Echtgeld</p>
+      </header>
+
+      <div id="sleeper" class="sleeper">
+        <canvas width="360" height="330" aria-hidden="true"></canvas>
+        <p>Drei BONUS wecken das Schwarze Loch</p>
+      </div>
+
+      <nav class="menu" aria-label="Menü">
+        <button id="open-rules" type="button">Regeln</button>
+        <button id="open-log" type="button">Logbuch</button>
+        <button id="music" type="button" aria-pressed="true">Musik</button>
+        <button id="sfx" type="button" aria-pressed="true">Töne</button>
+      </nav>
+
+      <section class="game" aria-label="Spiel">
+        <div id="meter" class="meter">
+          <div class="track"><i id="meter-fill"></i></div>
+          <ol id="meter-nodes"></ol>
+        </div>
+        <div class="frame"><div id="board" role="img" aria-label="Spielfeld"></div></div>
+        <p class="line"><span id="status" role="status"></span><b id="round-win"></b></p>
+      </section>
+
+      <div id="captain" class="captain" aria-hidden="true"></div>
+
+      <form id="controls" class="controls" aria-label="Steuerung">
+        <dl id="balance-box" class="balance"><dt>Guthaben</dt><dd id="balance"></dd><dd><button id="refill" type="button">Auffüllen</button></dd></dl>
+        <div class="bet">
+          <span id="bet-label">Einsatz</span>
+          <div class="stepper" role="group" aria-labelledby="bet-label">
+            <button id="bet-down" type="button" aria-label="Einsatz senken">−</button>
+            <output id="bet"></output>
+            <button id="bet-up" type="button" aria-label="Einsatz erhöhen">+</button>
+          </div>
+        </div>
+        <button id="spin" type="submit">Spin</button>
+        <div class="toggles">
+          <button id="turbo" type="button" aria-pressed="false">Turbo</button>
+          <button id="auto" type="button" aria-pressed="false">Auto 10</button>
+        </div>
+        <button id="preview" class="preview" type="button">Freispiele ansehen</button>
+      </form>
+
+      <canvas id="fx" class="fx" aria-hidden="true"></canvas>
+
+      <div id="card" class="card" role="status" hidden>
+        <p id="card-top"></p>
+        <strong id="card-main"></strong>
+        <p id="card-sub"></p>
+      </div>
+      <div id="toast" class="toast" role="status" hidden></div>
+    </main>
+
+    <dialog id="rules" class="sheet" aria-labelledby="rules-title">
+      <form method="dialog"><button aria-label="Schließen">×</button></form>
+      <h2 id="rules-title">So spielt sich Kosmiau</h2>
+      <div id="rules-body"></div>
+    </dialog>
+    <dialog id="log" class="sheet" aria-labelledby="log-title">
+      <form method="dialog"><button aria-label="Schließen">×</button></form>
+      <h2 id="log-title">Logbuch</h2>
+      <div id="log-body"></div>
+    </dialog>
+  </body>
+</html>
